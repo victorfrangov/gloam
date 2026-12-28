@@ -1,0 +1,19 @@
+body { width: 340px; padding: 12px 16px 14px; }
+header, .row { display: flex; align-items: center; justify-content: space-between; }
+header { margin-bottom: 12px; }
+h2 { font-size: 13px; }
+section { margin-top: 14px; }
+.icon { display: grid; place-items: center; width: 28px; height: 28px; margin-right: -5px; border: 0; border-radius: 6px; background: none; color: var(--muted); }
+.icon:hover { background: var(--raised); color: var(--text); }
+.icon svg { width: 18px; height: 18px; }
+.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 11px 12px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
+.site > div { min-width: 0; }
+.site h2 { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site p { font-size: 12px; }
+.site .link { font-size: 12px; margin-top: 2px; }
+.row { margin-bottom: 9px; }
+.segments.small label { height: 22px; font-size: 12px; padding: 0 9px; }
+.themes { grid-template-columns: repeat(5, 1fr); }
+.times { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+.sliders { display: grid; gap: 6px; }
+.simple { margin: 14px 0 0; padding-top: 11px; border-top: 1px solid var(--border); }

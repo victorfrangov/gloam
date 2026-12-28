@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gloam</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <h1 class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13a7 7 0 0 1 14 0z" fill="currentColor"/><path d="M2 16h20M6 19.500h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Gloam</h1>
+  <button class="icon" id="open-settings" type="button" aria-label="Open settings" title="Settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg>
+  </button>
+</header>
+
+<section class="site" aria-labelledby="host">
+  <div>
+    <h2 id="host">This page</h2>
+    <p id="status" class="muted" role="status"></p>
+    <button id="native" class="link" type="button" hidden></button>
+  </div>
+  <input type="checkbox" switch id="site-on" aria-label="Use Gloam on this site">
+</section>
+
+<section>
+  <div class="row">
+    <h2>Theme</h2>
+    <div class="segments small" role="radiogroup" aria-label="Where the theme applies" id="scope"></div>
+  </div>
+  <div class="themes" id="themes" role="radiogroup" aria-label="Theme"></div>
+</section>
+
+<section>
+  <h2 class="sr">When it is on</h2>
+  <div class="segments" role="radiogroup" aria-label="When it is on" id="mode"></div>
+  <p class="times num" id="times" hidden>From <input type="time" id="from" aria-label="Start time"> to <input type="time" id="to" aria-label="End time"></p>
+</section>
+
+<section class="sliders">
+  <label class="slider">Brightness <input type="range" min="-50" max="50" step="5" id="brightness"><output class="num"></output></label>
+  <label class="slider">Contrast <input type="range" min="-50" max="50" step="5" id="contrast"><output class="num"></output></label>
+</section>
+
+<label class="simple row" id="simple-row">
+  <span>Page looks wrong? <span class="muted">Try simple mode here</span></span>
+  <input type="checkbox" switch id="simple">
+</label>
+
+<script src="../shared/core.js"></script>
+<script src="../shared/ui.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

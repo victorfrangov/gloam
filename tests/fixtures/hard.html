@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Gloam hard cases</title>
+<link rel="stylesheet" href="http://localhost:8942/cdn.css">
+<style>
+  :root { --bg: #ffffff; --ink: #1b1b1b; --ch: 255 255 255; --hsl: 0 0% 100%; --op: 1; --line: #dddddd;
+          --edge: 1px solid #dddddd; --grad: linear-gradient(#ffffff, #eeeeee); --alias: var(--bg); --w: 1px;
+          --ring: 0 0 0 2px #e5e5e5; --not-color: none; --gap: 8px; }
+  body { margin: 16px; background: #fff; color: #222; font: 14px/1.5 -apple-system, sans-serif; }
+  div.t { padding: 6px 8px; margin: 4px 0; }
+  .plain { background: #ffffff; color: #000; }
+  .var-short { background: var(--bg); color: var(--ink); }
+  .var-long { background-color: var(--bg); }
+  .var-alias { background: var(--alias); }
+  .channels { background-color: rgb(var(--ch) / var(--op)); }
+  .hsl-channels { background: hsl(var(--hsl)); }
+  .border-var { border: var(--w) solid var(--line); }
+  .border-whole { border: var(--edge); }
+  .grad-var { background: var(--grad); }
+  .grad { background: linear-gradient(to right, #ffffff, #f0f0f0); }
+  .ring-var { box-shadow: var(--ring); }
+  .fallback { background: var(--missing, #ffffff); }
+  .none-var { background: var(--not-color); }
+  .reset { background: linear-gradient(#fff, #eee); } .reset { background: none; }
+  .specific.specific { background: #ffffff; } .specific { background: #ff0000; }
+  .important { background: #ffffff !important; }
+  .brand { background: #1a73e8; color: #ffffff; }
+  .darkbar { background: #24292f; color: #ffffff; }
+  .hover-wash { background: rgba(0,0,0,.05); }
+  .scrim { background: rgba(0,0,0,.6); color: #fff; }
+  .mix { background: color-mix(in srgb, var(--bg) 90%, black); }
+  .current { border: 1px solid currentColor; }
+  .cliptext { background: linear-gradient(90deg, #111, #333); -webkit-background-clip: text; color: transparent; font-weight: 700; }
+  .nest { background: #fff; & .inner { background: #ffffff; color: #111; } &:hover { background: #eee; } }
+  @layer base { .layered { background: #ffffff; } } @layer util { .layered { background: #fefefe; } }
+  @media (min-width: 100px) { .media { background: #ffffff; } }
+  @supports (display: grid) { .supports { background: #ffffff; } }
+  @container (min-width: 10px) { .contained { background: #ffffff; } } .cont { container-type: inline-size; }
+  @keyframes fadebg { from { background-color: #ffffff; } to { background-color: #ffffff; } } .anim { animation: fadebg 9s infinite; }
+  .light-dark { color-scheme: light; background: light-dark(#ffffff, #222222); }
+  .ghost { color: #ffffff; border: 1px solid #ffffff; background: #1a73e8; }
+</style>
+<style media="print">.plain { background: #ffffff; color: red }</style>
+</head><body>
+<div class="t plain" data-bg="dark" data-fg="light">plain</div>
+<div class="t var-short" data-bg="dark" data-fg="light">var in shorthand</div>
+<div class="t var-long" data-bg="dark">var in longhand</div>
+<div class="t var-alias" data-bg="dark">var alias</div>
+<div class="t channels" data-bg="dark">rgb(var channels / var opacity)</div>
+<div class="t hsl-channels" data-bg="dark">hsl(var channels)</div>
+<div class="t border-var" data-line="dark">border: var var</div>
+<div class="t border-whole" data-line="dark">border: whole var</div>
+<div class="t grad-var" data-img="dark">gradient var</div>
+<div class="t grad" data-img="dark">gradient</div>
+<div class="t ring-var" data-shadow="dark">shadow ring var</div>
+<div class="t fallback" data-bg="dark">var fallback</div>
+<div class="t none-var" data-bg="clear">var holding none</div>
+<div class="t reset" data-bg="clear" data-img="none">gradient then none</div>
+<div class="t specific" data-bg="dark">specificity</div>
+<div class="t important" data-bg="dark">important</div>
+<div class="t brand" data-bg="mid" data-fg="light">brand button</div>
+<div class="t darkbar" data-bg="dark" data-fg="light">dark bar</div>
+<div class="t hover-wash" data-wash="light">5% black wash</div>
+<div class="t scrim" data-wash="dark">60% scrim</div>
+<div class="t mix" data-bg="dark">color-mix</div>
+<div class="t current" data-line="light">currentColor border</div>
+<div class="t cliptext" data-img="light">gradient text</div>
+<div class="t nest" data-bg="dark"><span class="inner" data-bg="dark" data-fg="light">nested rule</span></div>
+<div class="t layered" data-bg="dark">layers</div>
+<div class="t media" data-bg="dark">media</div>
+<div class="t supports" data-bg="dark">supports</div>
+<div class="cont"><div class="t contained" data-bg="dark">container</div></div>
+<div class="t anim" data-bg="dark">keyframes</div>
+<div class="t light-dark" data-bg="dark">light-dark()</div>
+<div class="t ghost" data-line="light">ghost button</div>
+<div class="t cdn-card" data-bg="dark" data-fg="light" data-line="dark">cross-origin sheet</div>
+<div class="t cdn-imported" data-bg="dark" data-fg="light">cross-origin @import</div>
+<div class="t cdn-late" data-bg="clear">cross-origin reset to none</div>
+<div class="t" style="background:#ffffff;color:#111" data-bg="dark" data-fg="light">inline style</div>
+<div class="t" style="--c:#ffffff;background:var(--c)" data-bg="dark">inline var</div>
+<div class="t injs" data-bg="dark" data-fg="light">insertRule (CSS-in-JS)</div>
+<div class="t inadopted" data-bg="dark">page's own adopted sheet</div>
+<div class="t later" data-bg="dark">style tag added later</div>
+<div class="t jsinline" data-bg="dark">inline style set by script</div>
+<table bgcolor="#ffffff" data-bg="dark"><tr><td bgcolor="#f6f6ef" data-bg="dark"><font color="#000000" data-fg="light">bgcolor and font</font></td></tr></table>
+<svg width="24" height="24"><path id="dflt" d="M2 2h20v20H2z" data-fill="light"/></svg>
+<svg width="24" height="24"><path fill="#000000" d="M2 2h20v20H2z" data-fill="light"/></svg>
+<svg width="24" height="24"><path fill="none" stroke="#111" d="M2 2h20v20H2z" data-fill="none"/></svg>
+<x-card></x-card> <x-shut></x-shut>
+<form><input value="input"> <button type="button">button</button> <select><option>select</option></select> <textarea>text</textarea></form>
+<a href="#x" data-fg="light">default link</a>
+<iframe srcdoc="<style>body{background:#fff;color:#111}</style><p>frame</p>" height="50" data-frame></iframe>
+<script>
+  const s = document.createElement('style'); document.head.append(s);
+  setTimeout(() => { s.sheet.insertRule('.injs{background:#ffffff;color:#111}'); }, 300);
+  setTimeout(() => { const a = new CSSStyleSheet(); a.replaceSync('.inadopted{background:#ffffff}'); document.adoptedStyleSheets = [a]; }, 500);
+  setTimeout(() => { const l = document.createElement('style'); l.textContent = '.later{background:#ffffff}'; document.body.append(l); document.querySelector('.jsinline').style.backgroundColor = 'white'; }, 700);
+  customElements.define('x-card', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<style>:host{display:block}p{background:#ffffff;color:#111}</style><p data-bg="dark" data-fg="light">open shadow root</p>'; } });
+  customElements.define('x-shut', class extends HTMLElement { constructor() { super(); this.r = this.attachShadow({ mode: 'closed' }); this.r.innerHTML = '<style>p{background:#ffffff;color:#111}</style><p>closed shadow root</p>'; window.shut = this.r; } });
+</script>
+</body></html>

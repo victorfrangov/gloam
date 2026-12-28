@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Gloam icon cases</title>
+<style>
+  body { margin: 16px; background: #fff; color: #222; font: 14px/1.5 -apple-system, sans-serif; }
+  .row { display: flex; gap: 14px; align-items: center; margin: 10px 0; }
+  .i { width: 32px; height: 32px; display: inline-block; }
+  /* white button with an embedded icon, written several ways */
+  .b1 { background: #ffffff url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9 4l8 8-8 8' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") no-repeat center; }
+  .b2 { background: white url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCI+PHBhdGggZD0iTTQgNGgxNnYxNkg0eiIgZmlsbD0iIzExMSIvPjwvc3ZnPg==) no-repeat center !important; }
+  .b3 { background-color: #fff; background-image: url(dark-icon.svg); background-repeat: no-repeat; background-position: center; }
+  /* icons cut out with a mask: the background colour is really the icon colour */
+  .m1 { background-color: #202122; -webkit-mask-image: url(dark-icon.svg); mask-image: url(dark-icon.svg); mask-size: 24px; }
+  .m2 { background-color: #3366cc; } .m2.star { mask: url(dark-icon.svg) center / 24px no-repeat; }
+  .m3::before { content: ""; display: block; width: 24px; height: 24px; background-color: #333; mask-image: url(dark-icon.svg); }
+  .fade { width: 160px; height: 32px; background: #ffffff; mask-image: linear-gradient(to right, black, transparent); }
+</style></head><body>
+<div class="row"><span class="i b1" id="b1" data-bg="dark"></span><span class="i b2" id="b2" data-bg="dark"></span><span class="i b3" id="b3" data-bg="dark"></span></div>
+<div class="row"><span class="i m1" id="m1" data-bg="light"></span><span class="i m2 star" id="m2" data-bg="light"></span><span class="i m3" id="m3"></span><span class="fade" data-bg="dark">fade</span></div>
+<div class="row">
+  <img id="logo" data-recolour="yes" src="dark-logo.svg" height="40" alt="dark logo">
+  <img id="logo2" data-recolour="yes" src="mixed-logo.svg" height="40" alt="logo with a red flag and black text">
+  <img id="light" data-recolour="no" src="light-logo.svg" height="40" alt="already light logo" style="background:#24292f">
+  <img id="plate" data-recolour="yes" src="outlined.svg" height="40" alt="black outline with a white fill">
+  <img id="photo" data-recolour="no" src="photo.png" height="40" alt="cut-out photo">
+  <img id="silver" data-recolour="no" src="silver.png" height="40" alt="grey product photo">
+</div>
+</body></html>

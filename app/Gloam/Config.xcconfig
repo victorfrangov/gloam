@@ -1,0 +1,7 @@
+// Settings that work on any Mac, without a developer account.
+BUNDLE_PREFIX = com.example
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+
+// Your own signing details, if you have them. See Local.example.xcconfig.
+#include? "Local.xcconfig"

@@ -1,0 +1,6 @@
+// Copy this file to Local.xcconfig and fill it in to sign Gloam with your own certificate.
+// Git ignores Local.xcconfig, so your details stay on your Mac.
+BUNDLE_PREFIX = com.yourname
+DEVELOPMENT_TEAM = ABCDE12345
+CODE_SIGN_IDENTITY = Apple Development
+OTHER_CODE_SIGN_FLAGS = --timestamp

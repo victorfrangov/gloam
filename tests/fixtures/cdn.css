@@ -1,0 +1,5 @@
+/* Served from another origin without CORS headers, like most CDN stylesheets. */
+@import url("cdn-inner.css");
+.cdn-card { background: #ffffff; color: #222; border: 1px solid #ddd; padding: 8px; }
+.cdn-late { background: #ffffff; }
+.cdn-late { background: none; }

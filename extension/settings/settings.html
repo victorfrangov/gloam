@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gloam settings</title>
+<link rel="icon" href="../icons/icon-48.png">
+<link rel="stylesheet" href="../shared/ui.css">
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<nav aria-label="Settings">
+  <p class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13a7 7 0 0 1 14 0z" fill="currentColor"/><path d="M2 16h20M6 19.500h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Gloam</p>
+  <div class="links">
+    <a href="#look">Look</a>
+    <a href="#when">When it’s on</a>
+    <a href="#websites">Websites</a>
+  </div>
+  <dl class="keys">
+    <dt>Site on or off</dt><dd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>D</kbd></dd>
+    <dt>Next theme</dt><dd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>T</kbd></dd>
+  </dl>
+  <p class="muted note">Your settings stay on this Mac. Gloam keeps no record of the pages you visit.</p>
+</nav>
+
+<main>
+  <section data-view="look" hidden>
+    <header><div><h1>Look</h1><p class="muted" id="look-line"></p></div><button class="button primary" id="new-theme" type="button">Make a theme</button></header>
+    <div class="columns">
+      <div class="stack">
+        <form class="panel" id="editor" hidden>
+          <h2 id="editor-title">Make a theme</h2>
+          <label class="field">Name <input type="text" id="t-name" maxlength="24" autocomplete="off" required></label>
+          <div class="field">Kind <div class="segments" role="radiogroup" aria-label="Kind of theme" id="t-kind"></div></div>
+          <div class="swatches">
+            <label><input type="color" id="t-bg"><span>Background</span><span class="num muted" data-hex="bg"></span></label>
+            <label><input type="color" id="t-fg"><span>Text</span><span class="num muted" data-hex="fg"></span></label>
+            <label><input type="color" id="t-accent"><span>Links</span><span class="num muted" data-hex="accent"></span></label>
+          </div>
+          <p id="t-contrast" role="status"></p>
+          <div class="actions"><button class="button primary" type="submit">Save theme</button><button class="button" type="button" id="t-cancel">Cancel</button><button class="link danger" type="button" id="t-delete" hidden>Delete</button></div>
+        </form>
+        <div class="panel" id="chooser">
+          <h2>Dark</h2><div class="themes" id="dark-themes" role="radiogroup" aria-label="Dark themes"></div>
+          <h2>Light</h2><div class="themes" id="light-themes" role="radiogroup" aria-label="Light themes"></div>
+          <div id="custom-block"><h2>Yours</h2><div class="themes" id="custom-themes" role="radiogroup" aria-label="Your themes"></div><p><button class="link" type="button" id="edit-theme">Edit this theme</button></p></div>
+        </div>
+        <div class="panel tune">
+          <label class="slider">Brightness <input type="range" min="-50" max="50" step="5" id="brightness"><output class="num"></output></label>
+          <label class="slider">Contrast <input type="range" min="-50" max="50" step="5" id="contrast"><output class="num"></output></label>
+          <label class="slider">Dim pictures <input type="range" min="0" max="50" step="5" id="dimImages"><output class="num"></output></label>
+          <label class="toggle"><span>Match links to the theme<small class="muted">Blue links take the theme’s link colour.</small></span><input type="checkbox" switch id="links"></label>
+        </div>
+      </div>
+      <div class="panel preview">
+        <div class="compare" id="compare"></div>
+        <label class="dusk"><span>Original</span><input type="range" id="split" min="0" max="100" value="26" aria-label="Compare the original page with the themed one"><span id="split-name"></span></label>
+      </div>
+    </div>
+  </section>
+
+  <section data-view="when" hidden>
+    <header><div><h1>When it’s on</h1><p class="muted" id="when-line"></p></div></header>
+    <div class="panel choices" id="modes" role="radiogroup" aria-label="When Gloam is on"></div>
+    <div class="panel" id="schedule">
+      <div class="times"><label>From <input type="time" id="from"></label><label>to <input type="time" id="to"></label></div>
+      <div class="day" id="day" aria-hidden="true"></div>
+    </div>
+    <div class="panel"><label class="toggle"><span>The rest of the time<small class="muted">Use a light theme by day, or leave websites alone.</small></span><select id="day-theme"></select></label></div>
+  </section>
+
+  <section data-view="websites" hidden>
+    <header><div><h1>Websites</h1><p class="muted" id="sites-line"></p></div></header>
+    <div class="panel"><label class="toggle"><span>Websites that are already dark<small class="muted">Many sites follow your Mac’s dark mode on their own.</small></span><select id="native-dark"><option value="keep">Leave them alone</option><option value="theme">Use my theme</option></select></label></div>
+    <div class="panel flush">
+      <form id="add-site"><label for="site-name">Website</label><input type="text" id="site-name" placeholder="wikipedia.org" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="button" type="submit">Add</button><span id="add-error" role="alert"></span></form>
+      <table id="sites"><thead><tr><th>Website</th><th>Colours</th><th>Theme</th><th>Method</th><th><span class="sr">Remove</span></th></tr></thead><tbody></tbody></table>
+      <p class="empty" id="no-sites">No website has its own settings yet. Add one here, or open Gloam from Safari’s toolbar while you’re on it.</p>
+    </div>
+  </section>
+</main>
+<script src="../shared/core.js"></script>
+<script src="../shared/color.js"></script>
+<script src="../shared/ui.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

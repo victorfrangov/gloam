@@ -1,0 +1,64 @@
+/* Gloam: look of the popup and settings. The controls carry no colour of their own; the themes do. */
+:root {
+  color-scheme: light dark;
+  --ground: #f3f5f7; --surface: #ffffff; --raised: #e8ebee; --border: #dfe3e7; --rule: #eceff2; --control: #c9cfd5;
+  --text: #0e1114; --muted: #5a626a; --primary: #14181c; --primary-ink: #ffffff; --negative: #b3261e;
+  --radius-card: 8px; --radius-control: 6px; --gap: 12px;
+  font: 13px/1.45 -apple-system, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #161616; --surface: #1f1f1f; --raised: #2b2b2b; --border: #333333; --rule: #292929; --control: #4a4a4a;
+    --text: #f2f2f2; --muted: #a8a8a8; --primary: #f2f2f2; --primary-ink: #141414; --negative: #ff8a80;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--ground); color: var(--text); -webkit-font-smoothing: antialiased; cursor: default; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; }
+button, input, select { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+.brand svg { width: 20px; height: 20px; display: block; }
+
+.button { height: 32px; padding: 0 14px; border: 1px solid var(--control); border-radius: var(--radius-control); background: var(--surface); font-weight: 500; }
+.button:hover { background: var(--raised); }
+.button:active { transform: translateY(1px); }
+.button.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.button.primary:hover { opacity: 0.88; }
+.link { padding: 0; border: 0; background: none; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--control); }
+.link:hover { text-decoration-color: currentColor; }
+.link.danger { color: var(--negative); }
+
+/* Segmented choice */
+.segments { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 2px; border-radius: 8px; background: var(--raised); }
+.segments label { position: relative; display: grid; place-items: center; height: 26px; padding: 0 10px; border-radius: 6px; font-weight: 500; color: var(--muted); }
+.segments input { position: absolute; inset: 0; opacity: 0; margin: 0; }
+.segments label:hover { color: var(--text); }
+.segments label:has(:checked) { background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--border); }
+.segments label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 1px; }
+
+/* A theme shown as a tiny page in its own colours */
+.themes { display: grid; gap: 10px 8px; }
+.theme { position: relative; display: block; text-align: center; font-size: 11px; color: var(--muted); }
+.theme input { position: absolute; inset: 0; opacity: 0; margin: 0; }
+.theme .page { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; height: 42px; padding: 0 9px; border-radius: 7px; margin-bottom: 4px; border: 1px solid var(--border); font: 600 15px/1 -apple-system, system-ui, sans-serif; letter-spacing: -0.02em; }
+.theme .page i { display: block; width: 60%; height: 3px; border-radius: 2px; }
+.theme .name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.theme:hover .name { color: var(--text); }
+.theme:has(:checked) { color: var(--text); font-weight: 600; }
+.theme:has(:checked) .page { outline: 2px solid var(--text); outline-offset: 2px; }
+.theme:has(:focus-visible) .page { outline: 3px solid AccentColor; outline-offset: 2px; }
+
+.slider { display: grid; grid-template-columns: 82px 1fr 34px; align-items: center; gap: 10px; }
+.slider input { width: 100%; margin: 0; }
+.slider output { text-align: right; color: var(--muted); font-size: 12px; }
+input[type="checkbox"][switch] { flex: none; margin: 0; }
+input[type="time"], input[type="text"], select {
+  height: 30px; padding: 0 8px; border: 1px solid var(--control); border-radius: var(--radius-control); background: var(--surface);
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

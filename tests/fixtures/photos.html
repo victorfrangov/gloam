@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Words on photos</title>
+<style>body{margin:16px;background:#fff;color:#222;font:16px/1.4 -apple-system}.hero{position:relative;width:420px;height:160px;margin-bottom:12px}.hero img{width:100%;height:100%;object-fit:cover}.hero h2,.hero span{position:absolute;left:20px;top:20px;margin:0;color:#111}.hero span{top:90px;background:#fff;padding:4px 10px}
+.banner{width:420px;height:120px;margin-bottom:12px;background:url(sky.png) center/cover;color:#1a1a1a;padding:16px;box-sizing:border-box}.hero h2.white{color:#fff}</style>
+<div class="hero"><img src="sky.png" alt=""><h2 id="on" data-fg="dark">Dark words on a light photo</h2><span id="chip" data-bg="dark" data-fg="light">Label with its own background</span></div>
+<div class="banner"><p id="bgtext" data-fg="dark">Words on a background photo</p></div>
+<div class="hero"><img src="sky.png" alt=""><h2 class="white" id="white" data-fg="light">White words stay white</h2></div>
+<p id="normal" data-fg="light">Ordinary paragraph away from any photo.</p>
+<style>.b1{mix-blend-mode:multiply}.b2{mix-blend-mode:var(--none-such, multiply)}</style><img class="b1" id="blend" src="sky.png" width="60" alt=""><img class="b2" src="sky.png" width="60" alt="">
