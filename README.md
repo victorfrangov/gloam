@@ -77,3 +77,7 @@ python3 tests/test.py https://example.com  # screenshots of real websites with G
 ```
 
 The extension is plain JavaScript with no dependencies and no build step.
+
+## Licence
+
+Gloam is available under the [MIT licence](LICENSE).
